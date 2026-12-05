@@ -204,6 +204,8 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     out_path = os.path.join(out_dir, "entry.png")
     img.save(out_path, format="PNG", optimize=True)
+    # only chmod the file this program itself created, never the output dir
+    os.chmod(out_path, 0o644)
     print("wrote", out_path, img.size)
 
 
